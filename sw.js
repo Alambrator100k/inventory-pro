@@ -1,4 +1,4 @@
-const V='ipro-de262842';
+const V='ipro-6faf156f';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 const CDN=['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css','https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css','https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6','https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js','https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap'];
 self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(V);await Promise.all(CORE.map(u=>c.add(u).catch(()=>{})));await Promise.all(CDN.map(async u=>{try{const r=await fetch(u,{mode:'cors'});if(r.ok)await c.put(u,r)}catch(x){}}));self.skipWaiting()})())});
